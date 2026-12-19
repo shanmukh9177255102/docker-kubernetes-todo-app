@@ -1,0 +1,16 @@
+postgres:
+  host: cloud-postgres-instance-url
+  user: cloud-postgres-user
+  password: cloud-postgres-password
+  db: tododb
+  storage: 10Gi # Adjust storage as needed
+
+splunk:
+  enabled: true
+  hec:
+    host: splunk.prod.example.com
+    port: 8088
+    token: PROD_SPLUNK_HEC_TOKEN
+    index: prod_kubernetes_logs
+    protocol: https
+    verifySSL: true

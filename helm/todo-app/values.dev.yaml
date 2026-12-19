@@ -1,0 +1,6 @@
+postgres:
+  host: localhost
+  user: postgres
+  password: supersecretpassword
+  db: tododb
+  storage: 1Gi

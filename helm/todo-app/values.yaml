@@ -1,0 +1,33 @@
+backend:
+  image: your-dockerhub-user/todo-backend
+  tag: latest
+  replicas: 2
+  port: 5000
+
+frontend:
+  image: your-dockerhub-user/todo-frontend
+  tag: latest
+  replicas: 2
+  port: 80
+
+postgres:
+  image: postgres:16-alpine
+  user: postgres
+  password: supersecretpassword
+  db: tododb
+  storage: 1Gi
+
+ingress:
+  enabled: true
+  className: nginx
+  host: todo.local
+
+splunk:
+  enabled: true
+  hec:
+    host: splunk.example.com # Splunk HEC endpoint
+    port: 8088              # Splunk HEC port
+    token: YOUR_SPLUNK_HEC_TOKEN # Splunk HEC token
+    index: kubernetes_logs  # Splunk index name
+    protocol: https         # Protocol (http or https)
+    verifySSL: false        # Whether to verify SSL certificates
