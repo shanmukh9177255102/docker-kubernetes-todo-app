@@ -1,14 +1,12 @@
 backend:
   image: todo-app-backend
   tag: latest
-  imagePullPolicy: Never
   replicas: 2
   port: 5000
 
 frontend:
   image: todo-app-frontend
   tag: latest
-  imagePullPolicy: Never
   replicas: 2
   port: 80
 
