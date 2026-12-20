@@ -12,7 +12,8 @@ spec:
     spec:
       containers:
         - name: backend
-          image: your-dockerhub-user/todo-backend:latest
+          image: todo-backend:latest
+          imagePullPolicy: Never
           ports: [{ containerPort: 5000 }]
           env:
             - name: DB_HOST
