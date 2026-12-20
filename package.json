@@ -1,0 +1,18 @@
+{
+    "name": "todo-app",
+    "version": "1.0.0",
+    "private": true,
+    "workspaces": [
+      "frontend",
+      "backend"
+    ],
+    "devDependencies": {
+      "eslint": "^8.0.0",
+      "prettier": "^2.0.0"
+    },
+"scripts": {
+  "publish": "bash ./scripts/build-and-push.sh && npm run helm-deploy",
+  "publish:local": "bash ./scripts/build-and-push.sh dev",
+  "helm-deploy": "helm upgrade --install todo-app ./helm/todo-app --namespace todo-app --create-namespace"
+}
+  }

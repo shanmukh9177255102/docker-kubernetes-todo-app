@@ -13,6 +13,7 @@ spec:
       containers:
         - name: backend
           image: "{{ .Values.backend.image }}:{{ .Values.backend.tag }}"
+          imagePullPolicy: {{ .Values.backend.imagePullPolicy }}
           ports: [{ containerPort: {{ .Values.backend.port }} }]
           env:
             - name: DB_HOST

@@ -1,0 +1,24 @@
+# Node.js dependencies
+node_modules
+npm-debug.log
+yarn-error.log
+
+# Helm dependencies
+helm/monitoring/charts/
+
+# Kubernetes config
+*.kubeconfig
+*.yaml~
+
+# Logs
+logs/
+*.log
+
+# Docker
+*.env
+.env
+.env.*
+docker-compose.override.yml
+
+# MacOS system files
+.DS_Store

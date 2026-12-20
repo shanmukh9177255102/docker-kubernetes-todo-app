@@ -9,5 +9,5 @@ FROM node:20-alpine
 WORKDIR /app
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
-EXPOSE 5000
+EXPOSE 5005
 CMD ["npm", "start"]

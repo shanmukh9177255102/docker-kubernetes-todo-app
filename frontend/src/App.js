@@ -1,12 +1,36 @@
 import React, { useState, useEffect } from 'react';
 
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5005';
+
+export const fetchTodos = async () => {
+  const response = await fetch(`${API_URL}/api/todos`);
+  if (!response.ok) {
+    throw new Error('Failed to fetch todos');
+  }
+  return response.json();
+};
+
+export const createTodo = async (todo) => {
+  const response = await fetch(`${API_URL}/api/todos`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(todo),
+  });
+  if (!response.ok) {
+    throw new Error('Failed to create todo');
+  }
+  return response.json();
+};
+
 export default function App() {
   const [todos, setTodos] = useState([]);
   const [title, setTitle] = useState('');
 
   const fetchTodos = async () => {
-    const res = await fetch('/api/todos');
-    setTodos(await res.json());
+    const res = await fetchTodos
+    setTodos(res);
   };
 
   useEffect(() => { fetchTodos(); }, []);
@@ -14,11 +38,7 @@ export default function App() {
   const addTodo = async (e) => {
     e.preventDefault();
     if (!title.trim()) return;
-    await fetch('/api/todos', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ title }),
-    });
+    const todo = await createTodo({ title });
     setTitle('');
     fetchTodos();
   };
