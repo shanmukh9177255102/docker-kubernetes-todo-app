@@ -39,8 +39,6 @@ app.use((err, req, res, next) => {
   res.status(500).send('Internal Server Error');
 });
 
-app.listen(5000, () => {
-  logger.info('Server is running on port 5005');
-});
+
 
 module.exports = { app };
